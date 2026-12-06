@@ -1,0 +1,30 @@
+<!--views/index.ejs-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>My Blog</h1>
+    <form method="post" action="/search">
+     <p>キーワード検索：</p>
+      <input type="text" name="keyword">
+      <button type="submit">検索</button>
+    </form>
+    <h2>新しいブログを追加</h2>
+    <form method="post" action="/">
+      <input type="text" name="title">
+      <input type="date" name="date">
+      <textarea name="text"></textarea>
+      <button type="submit">追加</button>
+    </form>
+    <% for(let i = 0; i < blog.length; i++) { %>
+      <div class="card">
+        <h2><%= blog[i].title %></h2>
+        <p>投稿日：<%= blog[i].date %></p>
+        <p><%= blog[i].text %></p>
+      </div>
+    <% } %>
+  </body>
+</html>

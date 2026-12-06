@@ -1,0 +1,22 @@
+<!-- views/omikuji.ejs -->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>キーワード検索結果</title>
+  </head>
+  <body>
+    <div>
+      <h1>キーワード検索結果「<%= keyword %>」</h1>
+      <% for(let i = 0; i < blog.length; i++) { %>
+      <div class="card">
+        <h2><%= blog[i].title %></h2>
+        <p>投稿日：<%= blog[i].date %></p>
+        <p><%= blog[i].text %></p>
+      </div>
+    <% } %>
+      <button onClick="location.href='/'">戻る</button>
+    </div>
+  </body>
+</html>
+
