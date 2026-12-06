@@ -1,8 +1,7 @@
 var express = require("express");
 var router = express.Router();
 
-const { PrismaClient } = require("../generated/prisma");
-const prisma = new PrismaClient();
+const prisma = require("../lib/prisma");
 
 /* GET home page. */
 router.get("/", async function (req, res, next) {
